@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-----Favicon----->
+    <link rel="icon" type="image/png" href="grot.png">
+  <title>Grot Limited | IT, Security & Communication Solutions – Nairobi, Kenya</title>
+  <meta name="description" content="Grot Limited delivers reliable IT infrastructure, security systems, VoIP communications, and electrical solutions across Kenya since 2010. Get a quote today." />
+  <meta name="keywords" content="IT solutions Kenya, CCTV installation Nairobi, VoIP systems Kenya, electrical services Nairobi, managed IT Kenya, Grot Limited" />
+  <meta property="og:title" content="Grot Limited | Empowering Connectivity. Enabling Growth." />
+  <meta property="og:description" content="Kenya's trusted partner for IT, security, communications and electrical solutions since 2010." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grotlimited.netlify.app" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── RESET & VARIABLES ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:    #D32F2F;
+      --red-dk: #b71c1c;
+      --red-lt: #ef5350;
+      --black:  #111111;
+      --white:  #FFFFFF;
+      --gray:   #F5F5F5;
+      --gray2:  #e0e0e0;
+      --gray3:  #9e9e9e;
+      --text:   #222222;
+      --text2:  #555555;
+      --shadow: 0 4px 32px rgba(0,0,0,.10);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,.16);
+      --radius: 14px;
+      --nav-h:  72px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4,h5 { font-family: 'Montserrat', sans-serif; font-weight: 700; line-height: 1.25; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+    .label {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      color: var(--text2);
+      font-size: 1.05rem;
+      max-width: 600px;
+    }
+    .section-head { margin-bottom: 56px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-subtitle { margin: 0 auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .03em;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .btn-primary:hover { background: var(--red-dk); border-color: var(--red-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(211,47,47,.35); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.7);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; transform: translateY(-2px); }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--black);
+      border-color: var(--black);
+    }
+    .btn-outline-dark:hover { background: var(--black); color: #fff; transform: translateY(-2px); }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,10,.97);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 24px rgba(0,0,0,.25);
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 42px; height: 42px;
+      background: var(--red);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #fff;
+      letter-spacing: -.02em;
+      flex-shrink: 0;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; letter-spacing: .02em; }
+    .logo-tag { font-size: .65rem; color: rgba(255,255,255,.55); letter-spacing: .08em; text-transform: uppercase; font-family: 'Open Sans', sans-serif; }
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.8);
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+      letter-spacing: .03em;
+    }
+    nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .nav-cta {
+      background: var(--red) !important;
+      color: #fff !important;
+      padding: 8px 20px !important;
+    }
+    .nav-cta:hover { background: var(--red-dk) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: rgba(10,10,10,.98);
+      backdrop-filter: blur(14px);
+      padding: 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      color: rgba(255,255,255,.85);
+      padding: 12px 16px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #080808;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      opacity: .22;
+      transform: scale(1.04);
+      animation: heroBgZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroBgZoom { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(17,17,17,.95) 40%, rgba(211,47,47,.12) 100%);
+    }
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(211,47,47,.15);
+      border: 1px solid rgba(211,47,47,.35);
+      color: #ef9a9a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--red); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      color: #fff;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero h1 span { color: var(--red-lt); }
+    .hero p {
+      color: rgba(255,255,255,.72);
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin-bottom: 40px;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp .8s .45s ease both; }
+    .hero-stats {
+      position: absolute;
+      bottom: 48px; left: 0; right: 0;
+      z-index: 2;
+      animation: fadeUp .8s .6s ease both;
+    }
+    .hero-stats .container { display: flex; gap: 48px; flex-wrap: wrap; }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat-num span { color: var(--red-lt); }
+    .stat-label { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: 4px; text-transform: uppercase; letter-spacing: .08em; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--red);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      animation: tickerScroll 30s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .8rem;
+      color: rgba(255,255,255,.9);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 0 48px;
+    }
+    .ticker-item i { color: rgba(255,255,255,.6); font-size: .7rem; }
+    @keyframes tickerScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ── SERVICES OVERVIEW ── */
+    .services-overview { background: var(--gray); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      border-top: 3px solid transparent;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(211,47,47,.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-top-color: var(--red); }
+    .service-card:hover::after { opacity: 1; }
+    .service-icon {
+      width: 60px; height: 60px;
+      background: rgba(211,47,47,.1);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: background var(--transition);
+    }
+    .service-card:hover .service-icon { background: var(--red); }
+    .service-icon i { font-size: 1.5rem; color: var(--red); transition: color var(--transition); }
+    .service-card:hover .service-icon i { color: #fff; }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+    .service-card p { color: var(--text2); font-size: .9rem; line-height: 1.65; }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: gap var(--transition);
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .about-visual img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+    .about-badge-card {
+      position: absolute;
+      bottom: 32px; left: -24px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 220px;
+    }
+    .about-badge-icon {
+      width: 48px; height: 48px;
+      background: var(--red);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-badge-icon i { color: #fff; font-size: 1.2rem; }
+    .about-badge-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .95rem; }
+    .about-badge-sub { font-size: .8rem; color: var(--text2); }
+    .about-years {
+      position: absolute;
+      top: 32px; right: -20px;
+      background: var(--red);
+      border-radius: 14px;
+      padding: 20px 24px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(211,47,47,.4);
+    }
+    .about-years-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.5rem; line-height: 1; }
+    .about-years-text { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin-top: 4px; }
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      background: var(--gray);
+      border-radius: 12px;
+    }
+    .value-icon { flex-shrink: 0; width: 36px; height: 36px; background: var(--red); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .value-icon i { color: #fff; font-size: .85rem; }
+    .value-item h4 { font-size: .9rem; margin-bottom: 2px; }
+    .value-item p { font-size: .8rem; color: var(--text2); line-height: 1.5; }
+
+    /* ── DETAILED SERVICES ── */
+    .services-detailed { background: var(--black); color: #fff; }
+    .services-detailed .section-title { color: #fff; }
+    .services-detailed .section-subtitle { color: rgba(255,255,255,.55); }
+    .services-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .tab-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,.15);
+      background: transparent;
+      color: rgba(255,255,255,.55);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; animation: fadeUp .4s ease; }
+    .detail-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .detail-card:hover { background: rgba(211,47,47,.08); border-color: rgba(211,47,47,.35); transform: translateY(-4px); }
+    .detail-card-icon {
+      width: 52px; height: 52px;
+      background: rgba(211,47,47,.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .detail-card-icon i { color: var(--red-lt); font-size: 1.3rem; }
+    .detail-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .detail-card p { color: rgba(255,255,255,.55); font-size: .9rem; line-height: 1.65; }
+
+    /* ── WHY US ── */
+    .why-us { background: var(--gray); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .why-card:hover::before { transform: scaleX(1); }
+    .why-icon {
+      width: 72px; height: 72px;
+      background: rgba(211,47,47,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      transition: background var(--transition);
+    }
+    .why-card:hover .why-icon { background: var(--red); }
+    .why-icon i { font-size: 1.6rem; color: var(--red); transition: color var(--transition); }
+    .why-card:hover .why-icon i { color: #fff; }
+    .why-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .why-card p { color: var(--text2); font-size: .88rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--white); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .testimonial-card {
+      background: var(--gray);
+      border-radius: var(--radius);
+      padding: 36px;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .quote-icon { font-size: 3rem; color: var(--red); opacity: .25; font-family: Georgia, serif; line-height: 1; margin-bottom: 16px; }
+    .testimonial-card p { color: var(--text2); font-size: .95rem; line-height: 1.75; font-style: italic; margin-bottom: 24px; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 48px; height: 48px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .author-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .9rem; }
+    .author-role { font-size: .8rem; color: var(--text2); }
+    .stars { color: #f59e0b; font-size: .85rem; margin-bottom: 8px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--red);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.06);
+      border-radius: 50%;
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      left: -120px; bottom: -100px;
+      width: 500px; height: 500px;
+      background: rgba(0,0,0,.08);
+      border-radius: 50%;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.25rem); max-width: 560px; }
+    .cta-banner p { color: rgba(255,255,255,.8); margin-top: 8px; font-size: 1rem; }
+    .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--black); color: #fff; }
+    .contact .section-title { color: #fff; }
+    .contact .section-subtitle { color: rgba(255,255,255,.55); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: flex-start; }
+    .contact-info-items { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .contact-info-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .ci-icon {
+      width: 44px; height: 44px;
+      background: rgba(211,47,47,.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ci-icon i { color: var(--red-lt); font-size: 1rem; }
+    .ci-label { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4); margin-bottom: 4px; }
+    .ci-value { color: rgba(255,255,255,.85); font-size: .95rem; }
+    .ci-value a { color: rgba(255,255,255,.85); transition: color var(--transition); }
+    .ci-value a:hover { color: var(--red-lt); }
+    .contact-form {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      padding: 44px;
+    }
+    .contact-form h3 { font-size: 1.35rem; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #fff;
+      font-family: 'Open Sans', sans-serif;
+      font-size: .95rem;
+      transition: border-color var(--transition), background var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--red-lt);
+      background: rgba(255,255,255,.09);
+    }
+    .form-group select option { background: #222; color: #fff; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .form-submit:hover { background: var(--red-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(211,47,47,.4); }
+    .map-wrap {
+      margin-top: 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 300px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(1) invert(1) brightness(.85); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      color: rgba(255,255,255,.6);
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-main {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    .footer-brand .logo-name { font-size: 1.25rem; }
+    .footer-brand p { font-size: .88rem; line-height: 1.75; margin-top: 16px; max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.07);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.55);
+      transition: var(--transition);
+      font-size: .9rem;
+    }
+    .social-btn:hover { background: var(--red); color: #fff; transform: translateY(-2px); }
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      transition: color var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-col ul li a:hover { color: var(--red-lt); }
+    .footer-col ul li a i { font-size: .7rem; opacity: .6; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: .82rem;
+    }
+    .footer-bottom a { color: var(--red-lt); }
+
+    /* ── FLOATING BUTTONS ── */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 88px; right: 24px;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,.45);
+      z-index: 900;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: floatIn .6s 1.5s ease both;
+    }
+    .whatsapp-btn:hover { transform: scale(1.12); box-shadow: 0 8px 32px rgba(37,211,102,.6); }
+    .back-top {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      width: 44px; height: 44px;
+      background: var(--red);
+      border: none;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(211,47,47,.4);
+      z-index: 900;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--red-dk); box-shadow: 0 8px 24px rgba(211,47,47,.5); }
+    @keyframes floatIn { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:scale(1); } }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--black);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 560px;
+      width: 100%;
+      position: relative;
+      transform: translateY(32px) scale(.96);
+      transition: transform var(--transition);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.08);
+      border: none;
+      border-radius: 50%;
+      color: rgba(255,255,255,.7);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .modal-close:hover { background: var(--red); color: #fff; }
+    .modal h2 { color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
+    .modal p { color: rgba(255,255,255,.55); margin-bottom: 28px; font-size: .95rem; }
+    .modal .form-group { margin-bottom: 16px; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ── FORM SUCCESS ── */
+    .success-msg {
+      display: none;
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      color: #86efac;
+      font-size: .9rem;
+      margin-top: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      align-items: center;
+      gap: 10px;
+    }
+    .success-msg.show { display: flex; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual img { height: 360px; }
+      .about-badge-card { left: 16px; }
+      .about-years { right: 16px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 64px 0; }
+      .hero h1 { font-size: 2rem; }
+      .hero-stats .container { gap: 28px; }
+      .stat-num { font-size: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px 20px; }
+      .modal { padding: 32px 24px; }
+      .cta-inner { flex-direction: column; }
+    }
+
+      <script>
+function switchTab(tabId){
+
+    // hide all panels
+    document.querySelectorAll('.tab-panel').forEach(panel=>{
+        panel.classList.remove('active');
+    });
+
+    // remove active from buttons
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    // show selected panel
+    document.getElementById(tabId).classList.add('active');
+
+    // activate clicked button
+    event.target.classList.add('active');
+}
+</script>
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<header class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="logo">
+      <div class="logo-mark">G</div>
+      <div class="logo-text">
+        <span class="logo-name">Grot Limited</span>
+        <span class="logo-tag">Empowering Connectivity</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#testimonials">Clients</a>
+      <a href="#contact">Contact</a>
+      <a href="#quote" class="nav-cta" onclick="openModal(event)">Get a Quote</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#why-us" onclick="closeMenu()">Why Us</a>
+  <a href="#testimonials" onclick="closeMenu()">Clients</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#quote" onclick="openModal(event); closeMenu();" style="color:#ef9a9a;">Get a Quote →</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg" role="img" aria-label="Server room technology background"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-shield-halved"></i>&nbsp; Trusted IT & Security Solutions Since 2010
+      </div>
+      <h1>Delivering Reliable IT &amp;<br /><span>Communication Solutions</span><br />Since 2010</h1>
+      <p>From structured cabling to advanced security systems and managed IT services Grot Limited is Kenya's partner for comprehensive technology infrastructure.</p>
+      <div class="hero-ctas">
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="container">
+      <div class="stat-item">
+        <div class="stat-num">15<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24<span>/7</span></div>
+        <div class="stat-label">Support Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <!-- Duplicated for seamless loop -->
+    <span class="ticker-item"><i class="fas fa-circle"></i> IT Infrastructure</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> CCTV Surveillance</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> VoIP Solutions</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Electrical Services</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Biometric Access Control</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Managed IT Services</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Cloud Solutions</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Network Monitoring</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Cybersecurity</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Electric Fence Systems</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> IT Infrastructure</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> CCTV Surveillance</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> VoIP Solutions</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Electrical Services</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Biometric Access Control</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Managed IT Services</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Cloud Solutions</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Network Monitoring</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Cybersecurity</span>
+    <span class="ticker-item"><i class="fas fa-circle"></i> Electric Fence Systems</span>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES OVERVIEW ══════════ -->
+<section class="section services-overview" id="services">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="label">Our Services</span>
+      <h2 class="section-title">End-to-End Technology Solutions</h2>
+      <p class="section-subtitle">Comprehensive services designed to protect, connect, and power your business operations across Kenya.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
+        <h3>IT Infrastructure</h3>
+        <p>Structured cabling, server room setup, network design, and deployment for seamless business connectivity and reliability.</p>
+        <a href="#it-infra" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+        <h3>Security Systems</h3>
+        <p>Advanced CCTV surveillance, biometric access control, and electric fence systems for comprehensive physical security.</p>
+        <a href="#security" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+        <h3>Electrical Services</h3>
+        <p>Professional electrical installation, maintenance, energy efficiency audits, and 24/7 emergency support for all your needs.</p>
+        <a href="#electrical" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon"><i class="fas fa-cloud" aria-hidden="true"></i></div>
+        <h3>Managed IT Services</h3>
+        <p>Proactive cybersecurity, cloud migration, help desk support, and 24/7 network monitoring to keep your business running.</p>
+        <a href="#managed-it" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img
+          src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80"
+          alt="Grot Limited professional team at work"
+          loading="lazy"
+        />
+        <div class="about-years">
+          <div class="about-years-num">15+</div>
+          <div class="about-years-text">Years of<br/>Excellence</div>
+        </div>
+        <div class="about-badge-card">
+          <div class="about-badge-icon"><i class="fas fa-certificate" aria-hidden="true"></i></div>
+          <div>
+            <div class="about-badge-title">Certified Professionals</div>
+            <div class="about-badge-sub">Industry-accredited team</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content reveal reveal-delay-2">
+        <span class="label">About Grot Limited</span>
+        <h2 class="section-title">Powering Kenya's Digital &amp; Physical Infrastructure</h2>
+        <p style="color:var(--text2);margin-bottom:16px;">Founded in 2010, Grot Limited has grown into one of Kenya's most trusted providers of integrated technology solutions. Headquartered in Nairobi, we deliver end-to-end services that bridge the gap between cutting-edge technology and practical business needs.</p>
+        <p style="color:var(--text2);">From multi-site CCTV deployments to complex IT infrastructure rollouts and reliable electrical systems — our multidisciplinary team brings certified expertise and unwavering commitment to every project we undertake.</p>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-hard-hat" aria-hidden="true"></i></div>
+            <div>
+              <h4>Safety First</h4>
+              <p>All installations follow rigorous safety standards and regulations.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
+            <div>
+              <h4>Customer Care</h4>
+              <p>Your satisfaction drives every decision we make.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-balance-scale" aria-hidden="true"></i></div>
+            <div>
+              <h4>Ethical Standards</h4>
+              <p>Transparent pricing, honest advice, and accountability.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+            <div>
+              <h4>Specialized Expertise</h4>
+              <p>Certified engineers with deep domain knowledge.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DETAILED SERVICES ══════════ -->
+<section class="section services-detailed" id="services-detail">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label" style="color:#ef9a9a;">What We Do</span>
+      <h2 class="section-title">Our Full Service Portfolio</h2>
+      <p class="section-subtitle">Explore our comprehensive range of technology solutions tailored to businesses across Kenya.</p>
+    </div>
+    <div class="services-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab(this,'it-infra')">
+        <i class="fas fa-server"></i> IT Infrastructure
+      </button>
+      <button class="tab-btn" onclick="switchTab(this,'security')">
+        <i class="fas fa-camera"></i> Security Systems
+      </button>
+      <button class="tab-btn" onclick="switchTab(this,'comms')">
+        <i class="fas fa-phone-volume"></i> Communications
+      </button>
+      <button class="tab-btn" onclick="switchTab(this,'electrical')">
+        <i class="fas fa-bolt"></i> Electrical
+      </button>
+      <button class="tab-btn" onclick="switchTab(this,'managed-it')">
+        <i class="fas fa-cloud"></i> Managed IT
+      </button>
+         <button class="tab-btn" onclick="switchTab(event, 'training')">
+             <i class="fas fa-user-graduate"></i>
+                 Training & Consultancy
+         </button>
+    </div>
+
+    <!-- IT Infrastructure -->
+    <div class="tab-panel active" id="tab-it-infra">
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-ethernet" aria-hidden="true"></i></div>
+        <h3>Structured Cabling</h3>
+        <p>Design and deployment of Category 6/6A copper and fiber optic cabling infrastructure, meeting TIA/EIA standards for high-performance enterprise networks.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+        <h3>Server Room Setup</h3>
+        <p>Complete server room and data center solutions  from rack installation and cable management to cooling systems, UPS, and power distribution units.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-wifi" aria-hidden="true"></i></div>
+        <h3>Network Design & Deployment</h3>
+        <p>Enterprise-grade LAN/WAN architecture, wireless access point deployment, VLAN configuration, and network optimization for maximum uptime.</p>
+      </div>
+    </div>
+
+    <!-- Security Systems -->
+    <div class="tab-panel" id="tab-security">
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
+        <h3>CCTV Surveillance</h3>
+        <p>HD and 4K IP camera systems, NVR/DVR setup, remote monitoring, and analytics-powered surveillance solutions for commercial and residential properties.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-fingerprint" aria-hidden="true"></i></div>
+        <h3>Biometric Access Control</h3>
+        <p>Fingerprint, facial recognition, and card-based access control systems to restrict and log entry to your premises with precision and reliability.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+        <h3>Electric Fence Systems</h3>
+        <p>Perimeter protection using energized electric fence installations with alarm integration, monitoring panels, and compliance with safety regulations.</p>
+      </div>
+    </div>
+
+    <!-- Communications -->
+    <div class="tab-panel" id="tab-comms">
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-phone-volume" aria-hidden="true"></i></div>
+        <h3>VoIP Solutions</h3>
+        <p>IP-PBX deployment, hosted VoIP services, SIP trunking, and unified communications platforms that reduce telephony costs while improving call quality.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-headset" aria-hidden="true"></i></div>
+        <h3>Unified Communications</h3>
+        <p>Integrate voice, video, messaging, and conferencing into a single platform enabling seamless collaboration for distributed teams across Kenya.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-tower-broadcast" aria-hidden="true"></i></div>
+        <h3>Intercom & PA Systems</h3>
+        <p>Commercial intercom, public address, and paging systems for offices, schools, hospitals, and industrial facilities of all sizes.</p>
+      </div>
+    </div>
+
+    <!-- Electrical -->
+    <div class="tab-panel" id="tab-electrical">
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-plug" aria-hidden="true"></i></div>
+        <h3>Electrical Installation</h3>
+        <p>Commercial and industrial electrical installations including wiring, distribution boards, switchgear, and lighting systems by certified electricians.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-wrench" aria-hidden="true"></i></div>
+        <h3>Maintenance & Repair</h3>
+        <p>Planned preventive maintenance programs and responsive repair services to minimize downtime and extend the life of your electrical systems.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-leaf" aria-hidden="true"></i></div>
+        <h3>Energy Efficiency Audits</h3>
+        <p>Comprehensive energy audits, load analysis, and efficiency recommendations to reduce power consumption and lower your electricity bills.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-bell" aria-hidden="true"></i></div>
+        <h3>24/7 Emergency Support</h3>
+        <p>Round-the-clock emergency electrical response for critical faults, power outages, and safety hazards because downtime costs your business dearly.</p>
+      </div>
+    </div>
+
+    <!-- Managed IT -->
+    <div class="tab-panel" id="tab-managed-it">
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-shield-virus" aria-hidden="true"></i></div>
+        <h3>Cybersecurity</h3>
+        <p>End-to-end security solutions: firewall management, endpoint protection, vulnerability assessments, penetration testing, and security awareness training.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></div>
+        <h3>Cloud Solutions</h3>
+        <p>Cloud migration, hybrid infrastructure design, Microsoft 365/Google Workspace management, and backup & disaster recovery planning.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-life-ring" aria-hidden="true"></i></div>
+        <h3>Help Desk Support</h3>
+        <p>Tier 1–3 help desk services, remote desktop support, and on-site technician visits ensuring your team stays productive around the clock.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+        <h3>Network Monitoring</h3>
+        <p>24/7 proactive network monitoring, performance analytics, alerting, and rapid incident response to prevent disruptions before they impact operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Training & Consultancy -->
+<div class="tab-panel" id="training">
+  <div class="detail-card">
+    <div class="detail-card-icon">
+      <i class="fas fa-user-graduate"></i>
+    </div>
+    <h3>Professional ICT Training</h3>
+    <p>
+      Industry-focused ICT training programs covering networking, cybersecurity,
+      cloud computing, system administration, and digital skills development for
+      individuals and organizations.
+    </p>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-card-icon">
+      <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
+    </div>
+    <h3>Corporate Consultancy</h3>
+    <p>
+      Strategic technology consultancy services helping businesses improve
+      operational efficiency, digital transformation, IT governance, and
+      technology adoption strategies.
+    </p>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-card-icon">
+      <i class="fas fa-users-cog" aria-hidden="true"></i>
+    </div>
+    <h3>Organizational Development</h3>
+    <p>
+      Empowering organizations through process optimization, staff capacity
+      building, workflow improvement, and change management solutions tailored
+      to modern business environments.
+    </p>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-card-icon">
+      <i class="fas fa-laptop-code" aria-hidden="true"></i>
+    </div>
+    <h3>Digital Skills Workshops</h3>
+    <p>
+      Hands-on workshops and mentorship sessions designed to equip teams with
+      practical digital competencies, productivity tools, cybersecurity
+      awareness, and emerging technology insights.
+    </p>
+  </div>
+</div>
+<!-- ══════════ WHY US ══════════ -->
+<section class="section why-us" id="why-us">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="label">Why Choose Us</span>
+      <h2 class="section-title">The Grot Limited Difference</h2>
+      <p class="section-subtitle">We don't just deliver solutions we build long-term partnerships built on trust, expertise, and results.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><i class="fas fa-certificate" aria-hidden="true"></i></div>
+        <h3>Certified Experts</h3>
+        <p>Our engineers hold industry certifications and undergo continuous training to stay at the forefront of technology.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon"><i class="fas fa-check-double" aria-hidden="true"></i></div>
+        <h3>Reliable Solutions</h3>
+        <p>We deploy proven, enterprise-grade technology with rigorous testing to ensure maximum uptime and performance.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+        <h3>Customer-Centric</h3>
+        <p>Your goals drive our approach. We listen, design, and deliver solutions tailored to your specific requirements and budget.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+        <h3>Proven Track Record</h3>
+        <p>Over 15 years and 500+ successfully completed projects across Kenya speak to our commitment to excellence.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-5">
+        <div class="why-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+        <h3>24/7 Availability</h3>
+        <p>Technology doesn't keep business hours and neither do we. Our support team is always ready when you need us.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i></div>
+        <h3>Competitive Pricing</h3>
+        <p>Transparent, value-driven pricing with no hidden costs delivering premium solutions that fit your budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="label">Client Testimonials</span>
+      <h2 class="section-title">Trusted by Businesses Across Kenya</h2>
+      <p class="section-subtitle">Don't just take our word for it hear from the clients we've served with pride.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="quote-icon">"</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>Grot Limited's expertise and commitment to excellence have made them our trusted technology partner. Their CCTV and biometric system installation was flawless and delivered on time.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">James Mwangi</div>
+            <div class="author-role">Operations Manager, Nairobi Commercial Complex</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="quote-icon">"</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>The VoIP solution Grot installed transformed our communications. We cut telephony costs by 60% and the call quality is exceptional. Highly professional team from start to finish.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Amina Kamau</div>
+            <div class="author-role">IT Director, Eastlands Enterprises</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="quote-icon">"</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>We've worked with Grot for our electrical and IT infrastructure needs for 5 years. Their 24/7 support gives us complete peace of mind. They're not just vendors — they're partners.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DO</div>
+          <div>
+            <div class="author-name">David Ochieng</div>
+            <div class="author-role">CEO, Westlands Tech Hub</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA BANNER ══════════ -->
+<section class="section-sm cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2>Ready to transform your IT infrastructure?</h2>
+        <p>Let's discuss your project. Get a free consultation and quote from our experts today.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn" style="background:#fff;color:var(--red);font-family:'Montserrat',sans-serif;" onclick="openModal(event)">
+          <i class="fas fa-paper-plane"></i> Request a Quote
+        </button>
+        <a href="tel:+254720026621" class="btn btn-outline">
+          <i class="fas fa-phone"></i> Call Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="label" style="color:#ef9a9a;">Get In Touch</span>
+        <h2 class="section-title">Let's Start a Conversation</h2>
+        <p class="section-subtitle">Have a project in mind or need expert advice? Our team is ready to help you find the right solution.</p>
+        <div class="contact-info-items">
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value"><a href="mailto:grotlimitedsolutions@gmail.com">grotlimitedsolutions@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-label">Phone</div>
+              <div class="ci-value">
+                <a href="tel:+254748471437">+254 748 471 437</a><br />
+                <a href="tel:+254114934469">+254 114 934 469</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-label">Location</div>
+              <div class="ci-value">Nairobi, Kenya</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+            <div>
+              <div class="ci-label">Website</div>
+              <div class="ci-value"><a href="https://grotlimited.netlify.app" target="_blank" rel="noopener">grotlimited.netlify.app</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7977.682271081887!2d36.80487884121272!3d-1.2681139686344718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f173c0a1f9de7%3A0xad2c84df1f7f2ec8!2sWestlands%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1777210901629!5m2!1sen!2ske"
+            title="Grot Limited Location — Nairobi, Kenya"
+            loading="lazy"
+            allowfullscreen=""
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+      <div>
+          <div>
+  <form action="https://formspree.io/f/xvzdyndy" method="POST">
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-name">Full Name *</label>
+          <input type="text" id="cf-name" name="name" placeholder="Shalom Jeremiah" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cf-email">Email Address *</label>
+          <input type="email" id="cf-email" name="email" placeholder="info@company.com" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-phone">Phone Number</label>
+          <input type="tel" id="cf-phone" name="phone" placeholder="+254 7XX XXX XXX" />
+        </div>
+
+        <div class="form-group">
+          <label for="cf-service">Service Interested In</label>
+          <select id="cf-service" name="service">
+            <option value="">Select a service…</option>
+            <option>IT Infrastructure</option>
+            <option>Security Systems (CCTV/Biometric)</option>
+            <option>Electric Fence</option>
+            <option>VoIP / Communications</option>
+            <option>Electrical Services</option>
+            <option>Managed IT / Cybersecurity</option>
+            <option>Cloud Solutions</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cf-message">Message *</label>
+        <textarea id="cf-message" name="message" placeholder="Tell us about your project or requirements…" required></textarea>
+      </div>
+
+      <button type="submit" class="form-submit">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+
+      <div class="success-msg" id="contactSuccess">
+        <i class="fas fa-check-circle"></i> Message sent! We'll get back to you within 24 hours.
+      </div>
+    </div>
+  </form>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">G</div>
+          <div class="logo-text">
+            <span class="logo-name">Grot Limited</span>
+            <span class="logo-tag">Empowering Connectivity</span>
+          </div>
+        </div>
+        <p>Kenya's leading provider of IT infrastructure, security systems, communications, and electrical solutions since 2010.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/grotlimited/#" class="social-btn" aria-label="Instagram" ><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/254720026621" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Why Choose Us</a></li>
+          <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> IT Infrastructure</a></li>
+          <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> CCTV Surveillance</a></li>
+          <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> Biometric Systems</a></li>
+          <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> VoIP Solutions</a></li>
+          <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> Electrical Services</a></li>
+          <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> Managed IT</a></li>
+            <li><a href="#services-detail"><i class="fas fa-chevron-right"></i> Training & Consultancy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul>
+          <li style="color:rgba(255,255,255,.5);font-size:.88rem;margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="color:var(--red-lt);margin-right:8px;"></i> Nairobi, Kenya</li>
+          <li><a href="tel:+254748471437"><i class="fas fa-phone" style="color:var(--red-lt);margin-right:8px;"></i> +254 748 471 437</a></li>
+          <li><a href="tel:+254114934969 "><i class="fas fa-phone" style="color:var(--red-lt);margin-right:8px;"></i> +254 114 934 969</a></li>
+          <li><a href="mailto:grotlimitedsolutions@gmail.com"><i class="fas fa-envelope" style="color:var(--red-lt);margin-right:8px;"></i> grotlimitedsolutions@gmail.com</a></li>
+          <li><a href="https://grotlimited.netlify.app" target="_blank" rel="noopener"><i class="fas fa-globe" style="color:var(--red-lt);margin-right:8px;"></i> grotlimited.netlify.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Grot Limited. All rights reserved. Nairobi, Kenya.</span>
+      <span>Designed with <i class="fas fa-heart" style="color:var(--red);"></i> for innovation</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ FLOATING BUTTONS ══════════ -->
+<a href="https://wa.me/254720026621?text=Hello%20Grot%20Limited%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
+   class="whatsapp-btn"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<button class="back-top" id="backTop" onclick="scrollToTop()" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ══════════ QUOTE MODAL ══════════ -->
+<div class="modal-overlay" id="quoteModal" onclick="closeModalOutside(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <form action="https://formspree.io/f/xvzdyndy" method="POST">
+
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h2 id="modalTitle">Request a Quote</h2>
+      <p>Fill in your details and we'll send you a tailored proposal within 24 hours.</p>
+
+      <div class="form-group">
+        <label for="m-name">Full Name *</label>
+        <input type="text" id="m-name" name="name" placeholder="Your name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="m-email">Email Address *</label>
+        <input type="email" id="m-email" name="email" placeholder="your@email.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="m-phone">Phone Number</label>
+        <input type="tel" id="m-phone" name="phone" placeholder="+254 7XX XXX XXX" />
+      </div>
+
+      <div class="form-group">
+        <label for="m-service">Service Required</label>
+        <select id="m-service" name="service">
+          <option value="">Select a service…</option>
+          <option>IT Infrastructure</option>
+          <option>Security Systems</option>
+          <option>VoIP Communications</option>
+          <option>Electrical Services</option>
+          <option>Managed IT Services</option>
+          <option>Multiple Services</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="m-details">Project Details</label>
+        <textarea id="m-details" name="details" placeholder="Brief description of your requirements…" style="min-height:90px;"></textarea>
+      </div>
+
+      <button type="submit" class="form-submit">
+        <i class="fas fa-paper-plane"></i> Submit Quote Request
+      </button>
+
+      <div class="success-msg" id="quoteSuccess">
+        <i class="fas fa-check-circle"></i> Quote request received! We'll contact you within 24 hours.
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  /* ── NAVBAR ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+  // Ensure navbar is styled on load if page is already scrolled
+  if(window.scrollY > 50) navbar.classList.add('scrolled');
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  /* ── BACK TO TOP ── */
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── TABS ── */
+  function switchTab(btn, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  /* ── MODAL ── */
+  function openModal(e) {
+    if(e) e.preventDefault();
+    document.getElementById('quoteModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('quoteModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if(e.target === document.getElementById('quoteModal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+  /* ── FORMS ── */
+  function submitContactForm() {
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const msg = document.getElementById('cf-message').value.trim();
+    if(!name || !email || !msg) { alert('Please fill in all required fields.'); return; }
+    document.getElementById('contactSuccess').classList.add('show');
+    document.getElementById('cf-name').value = '';
+    document.getElementById('cf-email').value = '';
+    document.getElementById('cf-phone').value = '';
+    document.getElementById('cf-message').value = '';
+    document.getElementById('cf-service').value = '';
+  }
+  function submitQuote() {
+    const name = document.getElementById('m-name').value.trim();
+    const email = document.getElementById('m-email').value.trim();
+    if(!name || !email) { alert('Please fill in your name and email.'); return; }
+    document.getElementById('quoteSuccess').classList.add('show');
+    setTimeout(closeModal, 3000);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+</script>
+</body>
+</html>
